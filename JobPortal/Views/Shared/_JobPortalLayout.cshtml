@@ -1,0 +1,417 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>@ViewData["Title"] - Elevate Workforce Solutions </title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --navy-900: #0d1b2a;
+            --navy-800: #112240;
+            --navy-700: #1a3358;
+            --navy-500: #2a5298;
+            --beige-100: #fdf8f2;
+            --beige-200: #f5ede0;
+            --beige-300: #e8d9c4;
+            --beige-400: #d4b896;
+            --text-primary: #0d1b2a;
+            --text-secondary: #5a6e82;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: #fff;
+            color: var(--text-primary);
+        }
+
+        /* ── NAVBAR ── */
+        .main-navbar {
+            background: #ffffff;
+            border-bottom: 1px solid var(--beige-300);
+            padding: 0;
+            position: sticky;
+            top: 0;
+            z-index: 999;
+            box-shadow: 0 1px 12px rgba(17,34,64,0.06);
+        }
+
+        .navbar-brand-text {
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--navy-800);
+            text-decoration: none;
+            padding: 16px 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+            .navbar-brand-text span {
+                color: var(--beige-400);
+            }
+
+        .main-navbar .nav-link {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            padding: 20px 16px;
+            transition: color 0.15s;
+        }
+
+            .main-navbar .nav-link:hover,
+            .main-navbar .nav-link.active {
+                color: var(--navy-800);
+            }
+
+        .btn-login {
+            background: var(--navy-800);
+            color: #fff;
+            font-size: 13.5px;
+            font-weight: 600;
+            padding: 10px 22px;
+            border-radius: 7px;
+            text-decoration: none;
+            transition: background 0.15s;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+            .btn-login:hover {
+                background: var(--navy-700);
+                color: #fff;
+            }
+
+        /* ── FOOTER ── */
+        .main-footer {
+            background: var(--navy-900);
+            color: #94a3b8;
+            padding: 60px 0 0;
+            margin-top: 80px;
+        }
+
+        .footer-brand {
+            font-size: 22px;
+            font-weight: 800;
+            color: #ffffff;
+            margin-bottom: 12px;
+        }
+
+            .footer-brand span {
+                color: var(--beige-400);
+            }
+
+        .footer-desc {
+            font-size: 13.5px;
+            line-height: 1.7;
+            color: #64748b;
+            margin-bottom: 20px;
+        }
+
+        .footer-heading {
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            color: #ffffff;
+            margin-bottom: 16px;
+        }
+
+        .footer-link {
+            display: block;
+            font-size: 13.5px;
+            color: #64748b;
+            text-decoration: none;
+            margin-bottom: 9px;
+            transition: color 0.15s;
+        }
+
+            .footer-link:hover {
+                color: var(--beige-300);
+            }
+
+        .footer-contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 13.5px;
+            color: #64748b;
+            margin-bottom: 10px;
+        }
+
+            .footer-contact-item i {
+                color: var(--beige-400);
+                margin-top: 2px;
+                flex-shrink: 0;
+            }
+
+        .footer-social {
+            display: flex;
+            gap: 8px;
+            margin-top: 16px;
+        }
+
+        .social-btn {
+            width: 34px;
+            height: 34px;
+            border-radius: 7px;
+            border: 1px solid #1e293b;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #64748b;
+            font-size: 13px;
+            text-decoration: none;
+            transition: all 0.15s;
+        }
+
+            .social-btn:hover {
+                border-color: var(--beige-400);
+                color: var(--beige-300);
+            }
+
+        .footer-newsletter input {
+            background: #1e293b;
+            border: 1px solid #2a3a4a;
+            border-radius: 7px 0 0 7px;
+            padding: 10px 14px;
+            font-size: 13px;
+            color: #fff;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            outline: none;
+            width: 100%;
+            flex: 1;
+        }
+
+            .footer-newsletter input::placeholder {
+                color: #475569;
+            }
+
+        .footer-newsletter .newsletter-row {
+            display: flex;
+        }
+
+        .footer-newsletter button {
+            background: var(--beige-400);
+            color: var(--navy-800);
+            border: none;
+            border-radius: 0 7px 7px 0;
+            padding: 10px 16px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            white-space: nowrap;
+            transition: background 0.15s;
+        }
+
+            .footer-newsletter button:hover {
+                background: var(--beige-300);
+            }
+
+        .footer-bottom {
+            border-top: 1px solid #1e293b;
+            padding: 18px 0;
+            margin-top: 48px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            font-size: 12.5px;
+            color: #475569;
+        }
+
+            .footer-bottom a {
+                color: #475569;
+                text-decoration: none;
+                margin-left: 16px;
+                transition: color 0.15s;
+            }
+
+                .footer-bottom a:hover {
+                    color: var(--beige-300);
+                }
+
+        /* ── BACK TO TOP ── */
+        .back-top {
+            position: fixed;
+            bottom: 28px;
+            right: 28px;
+            width: 40px;
+            height: 40px;
+            background: var(--navy-800);
+            color: #fff;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 16px;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s;
+            z-index: 500;
+        }
+
+            .back-top.visible {
+                opacity: 1;
+                pointer-events: all;
+            }
+
+            .back-top:hover {
+                background: var(--navy-700);
+                color: #fff;
+            }
+    </style>
+</head>
+
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg main-navbar">
+        <div class="container">
+            <a class="navbar-brand-text" asp-controller="Home" asp-action="Index">
+                Elevate<span>Workforce</span>
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+                    <li class="nav-item">
+                        <a class="nav-link active" asp-controller="Home" asp-action="Index">Home</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Jobs</a>
+                        <ul class="dropdown-menu border-0 shadow-sm" style="border-radius:8px">
+                            <li><a class="dropdown-item" style="font-size:13.5px" asp-controller="Home" asp-action="Index">Job List</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Contact</a>
+                    </li>
+                    <li class="nav-item ms-lg-3 my-2 my-lg-0">
+                        <a class="btn-login" asp-area="Identity" asp-page="/Account/Login">
+                            Login <i class="bi bi-arrow-right"></i>
+                        </a>
+                    </li>
+                    <li class="nav-item ms-lg-2 my-2 my-lg-0">
+                        <a class="btn-login" style="background:#e8d9c4;color:#112240"
+                           asp-controller="CompanyAccount" asp-action="Register">
+                            For Companies <i class="bi bi-building"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- PAGE BODY -->
+    @RenderBody()
+
+    <!-- FOOTER -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-3 col-md-6">
+                    <div class="footer-brand">Elevate<span>Workforce</span></div>
+                    <p class="footer-desc">Connecting talented professionals with great opportunities across Nepal.</p>
+                    <div class="footer-social">
+                        <a class="social-btn" href="#"><i class="fab fa-twitter"></i></a>
+                        <a class="social-btn" href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a class="social-btn" href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a class="social-btn" href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6">
+                    <div class="footer-heading">Company</div>
+                    <a class="footer-link" href="#">About Us</a>
+                    <a class="footer-link" href="#">Contact Us</a>
+                    <a class="footer-link" href="#">Our Services</a>
+                    <a class="footer-link" href="#">Privacy Policy</a>
+                    <a class="footer-link" href="#">Terms & Conditions</a>
+                </div>
+                <div class="col-lg-2 col-md-6">
+                    <div class="footer-heading">Quick Links</div>
+                    <a class="footer-link" asp-controller="Home" asp-action="Index">Job Listings</a>
+                    <a class="footer-link" href="#">Post a Job</a>
+                    <a class="footer-link" href="#">Categories</a>
+                    <a class="footer-link" href="#">FAQs</a>
+                    <a class="footer-link" href="#">Help Center</a>
+                </div>
+                <div class="col-lg-2 col-md-6">
+                    <div class="footer-heading">Contact</div>
+                    <div class="footer-contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Kathmandu, Nepal</span>
+                    </div>
+                    <div class="footer-contact-item">
+                        <i class="fas fa-phone-alt"></i>
+                        <span>+977-01-123456</span>
+                    </div>
+                    <div class="footer-contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>info@elevateworkforce.com.np</span>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="footer-heading">Newsletter</div>
+                    <p class="footer-desc">Get the latest job alerts delivered to your inbox.</p>
+                    <div class="footer-newsletter">
+                        <div class="newsletter-row">
+                            <input type="email" placeholder="Your email address">
+                            <button type="button">Subscribe</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <span>&copy; 2026 Elevate Workforce Solutions Nepal. All Rights Reserved.</span>
+                <div>
+                    <a href="#">Home</a>
+                    <a href="#">Privacy</a>
+                    <a href="#">Help</a>
+                    <a href="#">FAQs</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top -->
+    <a href="#" class="back-top" id="backTop">
+        <i class="bi bi-arrow-up"></i>
+    </a>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+
+    <script>
+        // Back to top
+        window.addEventListener('scroll', function () {
+            const btn = document.getElementById('backTop');
+            if (window.scrollY > 300) btn.classList.add('visible');
+            else btn.classList.remove('visible');
+        });
+    </script>
+</body>
+</html>

@@ -1,14 +1,5 @@
-# Build folders
 bin/
 obj/
-
-# Visual Studio files
 .vs/
 *.user
-
-# Logs
 *.log
-
-# OS files
-.DS_Store
-Thumbs.db

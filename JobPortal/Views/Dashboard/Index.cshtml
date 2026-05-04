@@ -1,0 +1,711 @@
+﻿@model JobPortal.Models.DashboardViewModel
+
+@{
+    ViewData["Title"] = "Dashboard";
+    Layout = "~/Views/Shared/_DashboardLayout.cshtml";
+}
+
+<style>
+    .dash-welcome {
+        margin-bottom: 24px;
+    }
+
+        .dash-welcome h2 {
+            font-size: 22px;
+            font-weight: 700;
+            color: #112240;
+            margin: 0 0 4px;
+        }
+
+        .dash-welcome p {
+            font-size: 13.5px;
+            color: #a09080;
+            margin: 0;
+        }
+
+    .user-type-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 12px;
+        font-weight: 600;
+        padding: 4px 12px;
+        border-radius: 20px;
+        margin-left: 10px;
+        vertical-align: middle;
+    }
+
+    .badge-admin {
+        background: #e8f0f9;
+        color: #112240;
+    }
+
+    .badge-company {
+        background: #f5ede0;
+        color: #8a6a40;
+    }
+
+    .badge-candidate {
+        background: #dcfce7;
+        color: #166534;
+    }
+
+    /* ── STAT CARDS ── */
+    .stat-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 18px;
+        margin-bottom: 28px;
+    }
+
+    .stat-grid-3 {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .stat-grid-4 {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .stat-card {
+        background: #fff;
+        border: 1px solid #e8d9c4;
+        border-radius: 12px;
+        padding: 22px 22px 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        transition: box-shadow 0.2s, transform 0.2s;
+        text-decoration: none;
+    }
+
+        .stat-card:hover {
+            box-shadow: 0 4px 18px rgba(17,34,64,0.09);
+            transform: translateY(-2px);
+        }
+
+    .stat-card-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .stat-label {
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+        color: #a09080;
+    }
+
+    .stat-icon {
+        width: 38px;
+        height: 38px;
+        border-radius: 9px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 17px;
+    }
+
+    .stat-icon-navy {
+        background: #e8f0f9;
+        color: #112240;
+    }
+
+    .stat-icon-beige {
+        background: #f5ede0;
+        color: #8a6a40;
+    }
+
+    .stat-icon-teal {
+        background: #e6f4f1;
+        color: #1a6b5c;
+    }
+
+    .stat-icon-rose {
+        background: #fef0ee;
+        color: #9b3a2a;
+    }
+
+    .stat-icon-green {
+        background: #dcfce7;
+        color: #166534;
+    }
+
+    .stat-icon-yellow {
+        background: #fef9c3;
+        color: #854d0e;
+    }
+
+    .stat-number {
+        font-size: 34px;
+        font-weight: 700;
+        color: #112240;
+        line-height: 1;
+    }
+
+    .stat-footer {
+        font-size: 12px;
+        color: #b0a090;
+        padding-top: 10px;
+        border-top: 1px solid #f0e6d8;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+    }
+
+        .stat-footer a {
+            color: #112240;
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 12px;
+        }
+
+            .stat-footer a:hover {
+                text-decoration: underline;
+            }
+
+    /* ── SECTION TITLE ── */
+    .section-title {
+        font-size: 14px;
+        font-weight: 700;
+        color: #112240;
+        margin-bottom: 14px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+        .section-title::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: #e8d9c4;
+        }
+
+    /* ── TABLE CARD ── */
+    .dash-card {
+        background: #fff;
+        border: 1px solid #e8d9c4;
+        border-radius: 12px;
+        overflow: hidden;
+        margin-bottom: 24px;
+    }
+
+    .dash-card-header {
+        padding: 14px 20px;
+        border-bottom: 1px solid #f0e6d8;
+        background: #fdf8f2;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+        .dash-card-header span {
+            font-size: 13.5px;
+            font-weight: 700;
+            color: #112240;
+        }
+
+        .dash-card-header a {
+            font-size: 12.5px;
+            color: #8a6a40;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+            .dash-card-header a:hover {
+                color: #112240;
+            }
+
+    .dash-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13.5px;
+    }
+
+        .dash-table thead th {
+            background: #f5ede0;
+            padding: 9px 18px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            color: #7a6a58;
+            border-bottom: 1px solid #e8d9c4;
+        }
+
+        .dash-table tbody td {
+            padding: 12px 18px;
+            border-bottom: 1px solid #f0e6d8;
+            color: #1a2a3a;
+            vertical-align: middle;
+        }
+
+        .dash-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .dash-table tbody tr:hover {
+            background: #fdf8f2;
+        }
+
+    /* Status badges */
+    .status-badge {
+        display: inline-block;
+        font-size: 11.5px;
+        font-weight: 600;
+        padding: 3px 10px;
+        border-radius: 20px;
+    }
+
+    .status-pending {
+        background: #fef9c3;
+        color: #854d0e;
+    }
+
+    .status-reviewed {
+        background: #dbeafe;
+        color: #1e40af;
+    }
+
+    .status-shortlisted {
+        background: #dcfce7;
+        color: #166534;
+    }
+
+    .status-rejected {
+        background: #fef2f2;
+        color: #991b1b;
+    }
+
+    /* Quick actions */
+    .quick-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 14px;
+        margin-bottom: 28px;
+    }
+
+    .quick-card {
+        background: #fff;
+        border: 1px solid #e8d9c4;
+        border-radius: 10px;
+        padding: 18px 16px;
+        text-align: center;
+        text-decoration: none;
+        transition: all 0.15s;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+    }
+
+        .quick-card:hover {
+            background: #fdf8f2;
+            border-color: #d4b896;
+            box-shadow: 0 2px 10px rgba(17,34,64,0.07);
+        }
+
+        .quick-card i {
+            font-size: 22px;
+            color: #112240;
+            background: #f5ede0;
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .quick-card span {
+            font-size: 13px;
+            font-weight: 600;
+            color: #112240;
+        }
+
+        .quick-card small {
+            font-size: 11.5px;
+            color: #a09080;
+        }
+
+    .empty-row td {
+        text-align: center;
+        padding: 32px !important;
+        color: #a09080;
+        font-size: 13.5px;
+    }
+
+    @@media (max-width: 900px) {
+        .stat-grid, .stat-grid-3, .stat-grid-4 {
+            grid-template-columns: repeat(2,1fr);
+        }
+
+        .quick-grid {
+            grid-template-columns: repeat(2,1fr);
+        }
+    }
+
+    @@media (max-width: 560px) {
+        .stat-grid, .stat-grid-3, .stat-grid-4 {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<!-- Welcome Bar -->
+<div class="dash-welcome">
+    <h2>
+        Welcome back 👋
+        <span class="user-type-badge
+            @(Model.UserType == "Admin" ? "badge-admin" :
+              Model.UserType == "Company" ? "badge-company" : "badge-candidate")">
+            <i class="bi bi-@(Model.UserType == "Admin" ? "shield-check" :
+                               Model.UserType == "Company" ? "building" : "person")"></i>
+            @Model.UserType
+        </span>
+    </h2>
+    <p>
+        @if (Model.UserType == "Company")
+        {
+            <span>@Model.CompanyName &mdash; @Model.UserEmail</span>
+        }
+        else
+        {
+            <span>@Model.UserEmail</span>
+        }
+    </p>
+</div>
+
+@* ══════════════════════════════════════════════════════
+   ADMIN VIEW
+   ══════════════════════════════════════════════════════ *@
+@if (Model.UserType == "Admin")
+{
+    <div class="stat-grid stat-grid-4" style="grid-template-columns:repeat(5,1fr)">
+        <a class="stat-card" asp-controller="Organization" asp-action="Index">
+            <div class="stat-card-top">
+                <span class="stat-label">Organizations</span>
+                <div class="stat-icon stat-icon-navy"><i class="bi bi-building"></i></div>
+            </div>
+            <div class="stat-number">@Model.OrganizationCount</div>
+            <div class="stat-footer"><i class="bi bi-arrow-right-circle"></i><a asp-controller="Organization" asp-action="Index">View all</a></div>
+        </a>
+        <a class="stat-card" asp-controller="Vendor" asp-action="Index">
+            <div class="stat-card-top">
+                <span class="stat-label">Vendors</span>
+                <div class="stat-icon stat-icon-beige"><i class="bi bi-shop"></i></div>
+            </div>
+            <div class="stat-number">@Model.VendorCount</div>
+            <div class="stat-footer"><i class="bi bi-arrow-right-circle"></i><a asp-controller="Vendor" asp-action="Index">View all</a></div>
+        </a>
+        <a class="stat-card" asp-controller="Category" asp-action="Index">
+            <div class="stat-card-top">
+                <span class="stat-label">Categories</span>
+                <div class="stat-icon stat-icon-teal"><i class="bi bi-tag"></i></div>
+            </div>
+            <div class="stat-number">@Model.CategoryCount</div>
+            <div class="stat-footer"><i class="bi bi-arrow-right-circle"></i><a asp-controller="Category" asp-action="Index">View all</a></div>
+        </a>
+        <a class="stat-card" asp-controller="JobDescription" asp-action="Index">
+            <div class="stat-card-top">
+                <span class="stat-label">Job Listings</span>
+                <div class="stat-icon stat-icon-rose"><i class="bi bi-file-earmark-text"></i></div>
+            </div>
+            <div class="stat-number">@Model.JobListingCount</div>
+            <div class="stat-footer"><i class="bi bi-arrow-right-circle"></i><a asp-controller="JobDescription" asp-action="Index">View all</a></div>
+        </a>
+        <a class="stat-card" asp-controller="JobApplication" asp-action="CompanyApplications">
+            <div class="stat-card-top">
+                <span class="stat-label">Applications</span>
+                <div class="stat-icon stat-icon-green"><i class="bi bi-inbox"></i></div>
+            </div>
+            <div class="stat-number">@Model.TotalApplicationCount</div>
+            <div class="stat-footer"><i class="bi bi-arrow-right-circle"></i><a asp-controller="JobApplication" asp-action="CompanyApplications">View all</a></div>
+        </a>
+    </div>
+
+    <div class="section-title">Quick Actions</div>
+    <div class="quick-grid">
+        <a class="quick-card" asp-controller="Organization" asp-action="Create">
+            <i class="bi bi-building-add"></i>
+            <span>Add Organization</span>
+            <small>Create new org</small>
+        </a>
+        <a class="quick-card" asp-controller="Vendor" asp-action="Create">
+            <i class="bi bi-shop-window"></i>
+            <span>Add Vendor</span>
+            <small>Register vendor</small>
+        </a>
+        <a class="quick-card" asp-controller="Category" asp-action="Create">
+            <i class="bi bi-tags"></i>
+            <span>Add Category</span>
+            <small>New category</small>
+        </a>
+        <a class="quick-card" asp-controller="JobDescription" asp-action="Create">
+            <i class="bi bi-file-earmark-plus"></i>
+            <span>Post a Job</span>
+            <small>Add listing</small>
+        </a>
+    </div>
+}
+
+@* ══════════════════════════════════════════════════════
+   COMPANY VIEW
+   ══════════════════════════════════════════════════════ *@
+else if (Model.UserType == "Company")
+{
+    <div class="stat-grid stat-grid-4">
+        <div class="stat-card">
+            <div class="stat-card-top">
+                <span class="stat-label">My Job Listings</span>
+                <div class="stat-icon stat-icon-navy"><i class="bi bi-file-earmark-text"></i></div>
+            </div>
+            <div class="stat-number">@Model.MyJobsCount</div>
+            <div class="stat-footer"><i class="bi bi-arrow-right-circle"></i><a asp-controller="JobDescription" asp-action="Index">Manage jobs</a></div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-card-top">
+                <span class="stat-label">Total Applications</span>
+                <div class="stat-icon stat-icon-beige"><i class="bi bi-inbox"></i></div>
+            </div>
+            <div class="stat-number">@Model.MyApplicationsCount</div>
+            <div class="stat-footer"><i class="bi bi-arrow-right-circle"></i><a asp-controller="JobApplication" asp-action="CompanyApplications">View all</a></div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-card-top">
+                <span class="stat-label">Pending Review</span>
+                <div class="stat-icon stat-icon-yellow"><i class="bi bi-hourglass-split"></i></div>
+            </div>
+            <div class="stat-number">@Model.PendingApplicationsCount</div>
+            <div class="stat-footer"><i class="bi bi-arrow-right-circle"></i><a asp-controller="JobApplication" asp-action="CompanyApplications">Review now</a></div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-card-top">
+                <span class="stat-label">Shortlisted</span>
+                <div class="stat-icon stat-icon-green"><i class="bi bi-person-check"></i></div>
+            </div>
+            <div class="stat-number">@Model.ShortlistedCount</div>
+            <div class="stat-footer"><i class="bi bi-arrow-right-circle"></i><a asp-controller="JobApplication" asp-action="CompanyApplications">View shortlisted</a></div>
+        </div>
+    </div>
+
+    <div class="section-title">Quick Actions</div>
+    <div class="quick-grid" style="grid-template-columns:repeat(2,1fr);max-width:500px;margin-bottom:28px">
+        <a class="quick-card" asp-controller="JobDescription" asp-action="Create">
+            <i class="bi bi-file-earmark-plus"></i>
+            <span>Post New Job</span>
+            <small>Add a listing</small>
+        </a>
+        <a class="quick-card" asp-controller="JobApplication" asp-action="CompanyApplications">
+            <i class="bi bi-inbox-fill"></i>
+            <span>View Applications</span>
+            <small>Review candidates</small>
+        </a>
+    </div>
+
+    <!-- My Recent Jobs -->
+    <div class="section-title">My Recent Job Listings</div>
+    <div class="dash-card">
+        <div class="dash-card-header">
+            <span><i class="bi bi-file-earmark-text me-2" style="color:#b09880"></i>Recent Listings</span>
+            <a asp-controller="JobDescription" asp-action="Index">View all &rarr;</a>
+        </div>
+        <table class="dash-table">
+            <thead>
+                <tr>
+                    <th>Position</th>
+                    <th>Category</th>
+                    <th>Deadline</th>
+                    <th>Applications</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (!Model.MyRecentJobs.Any())
+                {
+                    <tr class="empty-row"><td colspan="5">No jobs posted yet. <a asp-controller="JobDescription" asp-action="Create">Post your first job</a></td></tr>
+                }
+                else
+                {
+                    @foreach (var job in Model.MyRecentJobs)
+                    {
+                        <tr>
+                            <td style="font-weight:600;color:#112240">@job.Position</td>
+                            <td>@job.CategoryName</td>
+                            <td>@(job.EndDate?.ToShortDateString() ?? "Open")</td>
+                            <td>
+                                <span class="status-badge status-reviewed">@job.ApplicationCount applications</span>
+                            </td>
+                            <td>
+                                <a asp-controller="JobDescription" asp-action="Edit"
+                                   asp-route-id="@job.JobDescriptionId"
+                                   style="font-size:12.5px;color:#112240;font-weight:600;text-decoration:none">
+                                    <i class="bi bi-pencil"></i> Edit
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Recent Applications Received -->
+    <div class="section-title">Recent Applications Received</div>
+    <div class="dash-card">
+        <div class="dash-card-header">
+            <span><i class="bi bi-inbox me-2" style="color:#b09880"></i>Latest Applicants</span>
+            <a asp-controller="JobApplication" asp-action="CompanyApplications">View all &rarr;</a>
+        </div>
+        <table class="dash-table">
+            <thead>
+                <tr>
+                    <th>Position</th>
+                    <th>Applicant</th>
+                    <th>Email</th>
+                    <th>Applied Date</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (!Model.MyRecentApplications.Any())
+                {
+                    <tr class="empty-row"><td colspan="5">No applications received yet.</td></tr>
+                }
+                else
+                {
+                    @foreach (var app in Model.MyRecentApplications)
+                    {
+                        <tr>
+                            <td style="font-weight:600;color:#112240">@app.Position</td>
+                            <td>@app.ApplicantName</td>
+                            <td>@app.ApplicantEmail</td>
+                            <td>@app.AppliedDate.ToShortDateString()</td>
+                            <td>
+                                @{
+                                    var cls = app.Status switch
+                                    {
+                                        "Reviewed" => "status-reviewed",
+                                        "Shortlisted" => "status-shortlisted",
+                                        "Rejected" => "status-rejected",
+                                        _ => "status-pending"
+                                    };
+                                }
+                                <span class="status-badge @cls">@app.Status</span>
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+}
+
+@* ══════════════════════════════════════════════════════
+   CANDIDATE VIEW
+   ══════════════════════════════════════════════════════ *@
+else
+{
+    <div class="stat-grid stat-grid-4">
+        <div class="stat-card">
+            <div class="stat-card-top">
+                <span class="stat-label">Jobs Applied</span>
+                <div class="stat-icon stat-icon-navy"><i class="bi bi-send"></i></div>
+            </div>
+            <div class="stat-number">@Model.AppliedJobsCount</div>
+            <div class="stat-footer"><i class="bi bi-info-circle"></i> Total applications sent</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-card-top">
+                <span class="stat-label">Pending</span>
+                <div class="stat-icon stat-icon-yellow"><i class="bi bi-hourglass-split"></i></div>
+            </div>
+            <div class="stat-number">@Model.PendingCount</div>
+            <div class="stat-footer"><i class="bi bi-info-circle"></i> Awaiting review</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-card-top">
+                <span class="stat-label">Reviewed</span>
+                <div class="stat-icon stat-icon-teal"><i class="bi bi-eye"></i></div>
+            </div>
+            <div class="stat-number">@Model.ReviewedCount</div>
+            <div class="stat-footer"><i class="bi bi-info-circle"></i> Seen by company</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-card-top">
+                <span class="stat-label">Shortlisted</span>
+                <div class="stat-icon stat-icon-green"><i class="bi bi-star"></i></div>
+            </div>
+            <div class="stat-number">@Model.ShortlistedByCompanyCount</div>
+            <div class="stat-footer"><i class="bi bi-info-circle"></i> Great news!</div>
+        </div>
+    </div>
+
+    <div class="section-title">Quick Actions</div>
+    <div class="quick-grid" style="grid-template-columns:repeat(2,1fr);max-width:400px;margin-bottom:28px">
+        <a class="quick-card" asp-controller="Home" asp-action="Index">
+            <i class="bi bi-search"></i>
+            <span>Browse Jobs</span>
+            <small>Find new openings</small>
+        </a>
+        <a class="quick-card" href="#">
+            <i class="bi bi-person-circle"></i>
+            <span>My Profile</span>
+            <small>Update details</small>
+        </a>
+    </div>
+
+    <!-- My Applications -->
+    <div class="section-title">My Applications</div>
+    <div class="dash-card">
+        <div class="dash-card-header">
+            <span><i class="bi bi-list-check me-2" style="color:#b09880"></i>Application History</span>
+        </div>
+        <table class="dash-table">
+            <thead>
+                <tr>
+                    <th>Position</th>
+                    <th>Company</th>
+                    <th>Applied Date</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (!Model.MyApplications.Any())
+                {
+                    <tr class="empty-row">
+                        <td colspan="4">
+                            You haven't applied for any jobs yet.
+                            <a asp-controller="Home" asp-action="Index">Browse jobs</a>
+                        </td>
+                    </tr>
+                }
+                else
+                {
+                    @foreach (var app in Model.MyApplications)
+                    {
+                        <tr>
+                            <td style="font-weight:600;color:#112240">@app.Position</td>
+                            <td>@app.VendorName</td>
+                            <td>@app.AppliedDate.ToShortDateString()</td>
+                            <td>
+                                @{
+                                    var cls = app.Status switch
+                                    {
+                                        "Reviewed" => "status-reviewed",
+                                        "Shortlisted" => "status-shortlisted",
+                                        "Rejected" => "status-rejected",
+                                        _ => "status-pending"
+                                    };
+                                }
+                                <span class="status-badge @cls">@app.Status</span>
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+}

@@ -1,0 +1,354 @@
+﻿@model JobPortal.Models.JobApplicationViewModel
+
+@{
+    ViewData["Title"] = "Apply for Job";
+    Layout = "~/Views/Shared/_JobPortalLayout.cshtml";
+}
+
+<style>
+    .apply-section {
+        padding: 60px 0 80px;
+        background: #fdf8f2;
+        min-height: 80vh;
+    }
+
+    .job-summary-card {
+        background: #112240;
+        border-radius: 12px;
+        padding: 28px;
+        color: #fff;
+        margin-bottom: 28px;
+    }
+
+    .job-summary-tag {
+        display: inline-block;
+        background: rgba(232,217,196,0.2);
+        border: 1px solid rgba(232,217,196,0.3);
+        color: #e8d9c4;
+        font-size: 11.5px;
+        font-weight: 600;
+        padding: 4px 12px;
+        border-radius: 20px;
+        margin-bottom: 12px;
+    }
+
+    .job-summary-title {
+        font-size: 22px;
+        font-weight: 800;
+        color: #fff;
+        margin-bottom: 6px;
+    }
+
+    .job-summary-company {
+        font-size: 14px;
+        color: #94a3b8;
+        margin-bottom: 16px;
+    }
+
+    .job-summary-meta {
+        display: flex;
+        gap: 20px;
+        flex-wrap: wrap;
+    }
+
+    .job-summary-meta-item {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 13px;
+        color: #94a3b8;
+    }
+
+        .job-summary-meta-item i {
+            color: #e8d9c4;
+        }
+
+    .form-card {
+        background: #fff;
+        border: 1px solid #e8d9c4;
+        border-radius: 12px;
+        overflow: hidden;
+    }
+
+    .form-card-header {
+        padding: 18px 24px;
+        border-bottom: 1px solid #f0e6d8;
+        background: #fdf8f2;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+        .form-card-header .header-icon {
+            width: 34px;
+            height: 34px;
+            background: #112240;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #e8d9c4;
+            font-size: 15px;
+        }
+
+        .form-card-header span {
+            font-size: 14px;
+            font-weight: 700;
+            color: #112240;
+        }
+
+    .form-card-body {
+        padding: 28px;
+    }
+
+    .form-row-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+    }
+
+    .form-field {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+    }
+
+        .form-field.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-field label {
+            font-size: 12.5px;
+            font-weight: 600;
+            color: #112240;
+        }
+
+        .form-field input[type="text"],
+        .form-field input[type="email"],
+        .form-field input[type="tel"],
+        .form-field textarea {
+            border: 1.5px solid #e8d9c4;
+            border-radius: 8px;
+            padding: 10px 13px;
+            font-size: 13.5px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: #112240;
+            background: #fdf8f2;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            resize: vertical;
+        }
+
+            .form-field input:focus,
+            .form-field textarea:focus {
+                border-color: #112240;
+                background: #fff;
+                box-shadow: 0 0 0 3px rgba(17,34,64,0.07);
+            }
+
+            .form-field input::placeholder,
+            .form-field textarea::placeholder {
+                color: #b0a090;
+            }
+
+    .validation-msg {
+        font-size: 12px;
+        color: #c0392b;
+    }
+
+    .file-upload-area {
+        border: 1.5px dashed #e8d9c4;
+        border-radius: 8px;
+        padding: 18px;
+        text-align: center;
+        background: #fdf8f2;
+        cursor: pointer;
+        transition: border-color 0.2s;
+    }
+
+        .file-upload-area:hover {
+            border-color: #112240;
+        }
+
+        .file-upload-area i {
+            font-size: 24px;
+            color: #d4b896;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .file-upload-area p {
+            font-size: 12.5px;
+            color: #a09080;
+            margin: 0 0 8px;
+        }
+
+    .form-actions {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-top: 24px;
+        padding-top: 20px;
+        border-top: 1px solid #f0e6d8;
+    }
+
+    .btn-submit {
+        background: #112240;
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        padding: 12px 28px;
+        font-size: 14px;
+        font-weight: 700;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        cursor: pointer;
+        transition: background 0.15s;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+        .btn-submit:hover {
+            background: #1a3358;
+        }
+
+    .btn-back {
+        background: #fdf8f2;
+        color: #7a6a58;
+        border: 1px solid #e8d9c4;
+        border-radius: 8px;
+        padding: 12px 22px;
+        font-size: 13.5px;
+        font-weight: 500;
+        text-decoration: none;
+        transition: all 0.15s;
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+        .btn-back:hover {
+            background: #f0e6d8;
+            color: #112240;
+        }
+
+    .alert-error {
+        background: #fef2f2;
+        border: 1px solid #fecaca;
+        border-radius: 8px;
+        padding: 12px 16px;
+        font-size: 13px;
+        color: #c0392b;
+        margin-bottom: 20px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    @@media (max-width: 768px) {
+        .form-row-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .job-summary-meta {
+            gap: 12px;
+        }
+    }
+</style>
+
+<section class="apply-section">
+    <div class="container" style="max-width: 760px">
+
+        <!-- Job Summary -->
+        <div class="job-summary-card">
+            <div class="job-summary-tag"><i class="bi bi-briefcase me-1"></i> @Model.CategoryName</div>
+            <div class="job-summary-title">@Model.Position</div>
+            <div class="job-summary-company">@Model.VendorName</div>
+            <div class="job-summary-meta">
+                <div class="job-summary-meta-item">
+                    <i class="bi bi-cash"></i> @Model.Salary
+                </div>
+                <div class="job-summary-meta-item">
+                    <i class="bi bi-bar-chart"></i> @Model.Level
+                </div>
+                @if (Model.EndDate.HasValue)
+                {
+                    <div class="job-summary-meta-item">
+                        <i class="bi bi-calendar3"></i> Deadline: @Model.EndDate.Value.ToShortDateString()
+                    </div>
+                }
+            </div>
+        </div>
+
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert-error">
+                <i class="bi bi-exclamation-circle"></i> @TempData["Error"]
+            </div>
+        }
+
+        <!-- Application Form -->
+        <div class="form-card">
+            <div class="form-card-header">
+                <div class="header-icon"><i class="bi bi-person-lines-fill"></i></div>
+                <span>Your Application Details</span>
+            </div>
+            <div class="form-card-body">
+                <form asp-action="Apply" asp-controller="JobApplication" method="post" enctype="multipart/form-data">
+                    <div asp-validation-summary="ModelOnly" class="alert-error" role="alert"></div>
+                    <input asp-for="JobDescriptionId" hidden />
+
+                    <div class="form-row-grid">
+                        <div class="form-field">
+                            <label asp-for="ApplicantName">Full Name</label>
+                            <input asp-for="ApplicantName" type="text" placeholder="e.g. Ram Sharma" />
+                            <span asp-validation-for="ApplicantName" class="validation-msg"></span>
+                        </div>
+
+                        <div class="form-field">
+                            <label asp-for="ApplicantEmail">Email Address</label>
+                            <input asp-for="ApplicantEmail" type="email" placeholder="e.g. ram@example.com" />
+                            <span asp-validation-for="ApplicantEmail" class="validation-msg"></span>
+                        </div>
+
+                        <div class="form-field">
+                            <label asp-for="ApplicantPhone">Phone Number</label>
+                            <input asp-for="ApplicantPhone" type="text" placeholder="e.g. +977-98XXXXXXXX" />
+                            <span asp-validation-for="ApplicantPhone" class="validation-msg"></span>
+                        </div>
+
+                        <div class="form-field">
+                            <label>Resume / CV</label>
+                            <div class="file-upload-area">
+                                <i class="bi bi-file-earmark-arrow-up"></i>
+                                <p>Upload your resume (PDF, DOC, DOCX)</p>
+                                <input type="file" name="resumeFile" accept=".pdf,.doc,.docx" />
+                            </div>
+                        </div>
+
+                        <div class="form-field full-width">
+                            <label asp-for="CoverLetter">Cover Letter</label>
+                            <textarea asp-for="CoverLetter" rows="5"
+                                      placeholder="Briefly explain why you are a great fit for this role..."></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn-submit">
+                            <i class="bi bi-send"></i> Submit Application
+                        </button>
+                        <a href="javascript:history.back()" class="btn-back">
+                            <i class="bi bi-arrow-left"></i> Go Back
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

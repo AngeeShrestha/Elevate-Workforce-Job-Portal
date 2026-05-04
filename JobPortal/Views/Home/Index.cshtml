@@ -1,0 +1,966 @@
+﻿@model JobPortal.Models.JobDescriptionViewModel
+
+@{
+    ViewData["Title"] = "JobPortal Nepal";
+    Layout = "~/Views/Shared/_JobPortalLayout.cshtml";
+}
+
+<style>
+    /* ── HERO ── */
+    .hero-section {
+        background: linear-gradient(135deg, #0d1b2a 0%, #1a3358 60%, #2a5298 100%);
+        padding: 90px 0 70px;
+        position: relative;
+        overflow: hidden;
+    }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: -80px;
+            right: -80px;
+            width: 400px;
+            height: 400px;
+            border-radius: 50%;
+            background: rgba(212,184,150,0.08);
+            pointer-events: none;
+        }
+
+        .hero-section::after {
+            content: '';
+            position: absolute;
+            bottom: -60px;
+            left: -60px;
+            width: 280px;
+            height: 280px;
+            border-radius: 50%;
+            background: rgba(212,184,150,0.05);
+            pointer-events: none;
+        }
+
+    .hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        background: rgba(212,184,150,0.15);
+        border: 1px solid rgba(212,184,150,0.3);
+        color: #e8d9c4;
+        font-size: 12.5px;
+        font-weight: 600;
+        padding: 6px 14px;
+        border-radius: 20px;
+        margin-bottom: 22px;
+    }
+
+    .hero-title {
+        font-size: 48px;
+        font-weight: 800;
+        color: #ffffff;
+        line-height: 1.15;
+        margin-bottom: 18px;
+    }
+
+        .hero-title span {
+            color: #e8d9c4;
+        }
+
+    .hero-subtitle {
+        font-size: 16px;
+        color: #94a3b8;
+        line-height: 1.7;
+        margin-bottom: 36px;
+        max-width: 520px;
+    }
+
+    .hero-buttons {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 48px;
+    }
+
+    .btn-hero-primary {
+        background: #e8d9c4;
+        color: #112240;
+        font-size: 14px;
+        font-weight: 700;
+        padding: 13px 28px;
+        border-radius: 8px;
+        text-decoration: none;
+        transition: all 0.15s;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+        .btn-hero-primary:hover {
+            background: #d4b896;
+            color: #112240;
+        }
+
+    .btn-hero-outline {
+        background: transparent;
+        color: #ffffff;
+        font-size: 14px;
+        font-weight: 600;
+        padding: 13px 28px;
+        border-radius: 8px;
+        border: 1.5px solid rgba(255,255,255,0.3);
+        text-decoration: none;
+        transition: all 0.15s;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+        .btn-hero-outline:hover {
+            border-color: #e8d9c4;
+            color: #e8d9c4;
+        }
+
+    .hero-stats {
+        display: flex;
+        gap: 32px;
+        flex-wrap: wrap;
+    }
+
+    .hero-stat {
+        text-align: left;
+    }
+
+    .hero-stat-number {
+        font-size: 26px;
+        font-weight: 800;
+        color: #e8d9c4;
+        line-height: 1;
+        margin-bottom: 4px;
+    }
+
+    .hero-stat-label {
+        font-size: 12.5px;
+        color: #64748b;
+    }
+
+    /* ── SEARCH BAR ── */
+    .search-section {
+        background: #112240;
+        padding: 28px 0;
+    }
+
+    .search-box {
+        background: #fff;
+        border-radius: 10px;
+        padding: 8px 8px 8px 12px;
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        flex-wrap: wrap;
+    }
+
+        .search-box input,
+        .search-box select {
+            border: none;
+            outline: none;
+            font-size: 13.5px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: #112240;
+            background: transparent;
+            flex: 1;
+            min-width: 140px;
+            padding: 8px 10px;
+        }
+
+    .search-divider {
+        width: 1px;
+        height: 28px;
+        background: #e8d9c4;
+        flex-shrink: 0;
+    }
+
+    .btn-search {
+        background: #112240;
+        color: #fff;
+        border: none;
+        border-radius: 7px;
+        padding: 11px 24px;
+        font-size: 13.5px;
+        font-weight: 700;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        flex-shrink: 0;
+        transition: background 0.15s;
+    }
+
+        .btn-search:hover {
+            background: #1a3358;
+        }
+
+    /* ── SECTION COMMON ── */
+    .section-tag {
+        display: inline-block;
+        font-size: 11.5px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        color: #8a6a40;
+        background: #f5ede0;
+        padding: 5px 12px;
+        border-radius: 20px;
+        margin-bottom: 12px;
+    }
+
+    .section-title {
+        font-size: 32px;
+        font-weight: 800;
+        color: #112240;
+        margin-bottom: 10px;
+    }
+
+    .section-subtitle {
+        font-size: 15px;
+        color: #5a6e82;
+        max-width: 520px;
+        margin: 0 auto 48px;
+        line-height: 1.6;
+    }
+
+    /* ── CATEGORIES ── */
+    .categories-section {
+        padding: 80px 0;
+        background: #fdf8f2;
+    }
+
+    .cat-card {
+        background: #fff;
+        border: 1px solid #e8d9c4;
+        border-radius: 12px;
+        padding: 28px 20px;
+        text-align: center;
+        text-decoration: none;
+        display: block;
+        transition: all 0.2s;
+    }
+
+        .cat-card:hover {
+            border-color: #112240;
+            box-shadow: 0 6px 20px rgba(17,34,64,0.1);
+            transform: translateY(-3px);
+        }
+
+    .cat-icon {
+        width: 56px;
+        height: 56px;
+        background: #f5ede0;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 22px;
+        color: #112240;
+        margin: 0 auto 16px;
+        transition: all 0.2s;
+    }
+
+    .cat-card:hover .cat-icon {
+        background: #112240;
+        color: #e8d9c4;
+    }
+
+    .cat-name {
+        font-size: 14px;
+        font-weight: 700;
+        color: #112240;
+        margin-bottom: 6px;
+    }
+
+    .cat-count {
+        font-size: 12.5px;
+        color: #a09080;
+        font-weight: 500;
+    }
+
+    /* ── ABOUT ── */
+    .about-section {
+        padding: 80px 0;
+        background: #fff;
+    }
+
+    .about-img-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        border-radius: 12px;
+        overflow: hidden;
+    }
+
+        .about-img-grid img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+            .about-img-grid img:nth-child(2) {
+                margin-top: 28px;
+            }
+
+            .about-img-grid img:nth-child(3) {
+                margin-top: -28px;
+            }
+
+    .about-title {
+        font-size: 30px;
+        font-weight: 800;
+        color: #112240;
+        line-height: 1.25;
+        margin-bottom: 16px;
+    }
+
+    .about-text {
+        font-size: 14.5px;
+        color: #5a6e82;
+        line-height: 1.75;
+        margin-bottom: 20px;
+    }
+
+    .about-check {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 14px;
+        color: #112240;
+        font-weight: 500;
+        margin-bottom: 10px;
+    }
+
+        .about-check i {
+            color: #8a6a40;
+            font-size: 15px;
+            flex-shrink: 0;
+        }
+
+    .btn-about {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: #112240;
+        color: #fff;
+        font-size: 14px;
+        font-weight: 600;
+        padding: 12px 26px;
+        border-radius: 8px;
+        text-decoration: none;
+        margin-top: 24px;
+        transition: background 0.15s;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+        .btn-about:hover {
+            background: #1a3358;
+            color: #fff;
+        }
+
+    /* ── JOB LISTINGS ── */
+    .jobs-section {
+        padding: 80px 0;
+        background: #fdf8f2;
+    }
+
+    .job-card {
+        background: #fff;
+        border: 1px solid #e8d9c4;
+        border-radius: 12px;
+        padding: 20px 22px;
+        margin-bottom: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        transition: all 0.18s;
+        flex-wrap: wrap;
+    }
+
+        .job-card:hover {
+            border-color: #112240;
+            box-shadow: 0 4px 18px rgba(17,34,64,0.08);
+        }
+
+    .job-card-left {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        flex: 1;
+        min-width: 0;
+    }
+
+    .job-logo {
+        width: 58px;
+        height: 58px;
+        border-radius: 10px;
+        object-fit: cover;
+        border: 1px solid #e8d9c4;
+        flex-shrink: 0;
+    }
+
+    .job-logo-placeholder {
+        width: 58px;
+        height: 58px;
+        border-radius: 10px;
+        background: #f5ede0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #b09880;
+        font-size: 22px;
+        flex-shrink: 0;
+    }
+
+    .job-info {
+        min-width: 0;
+    }
+
+    .job-vendor {
+        font-size: 12px;
+        font-weight: 600;
+        color: #8a6a40;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 4px;
+    }
+
+    .job-title {
+        font-size: 16px;
+        font-weight: 700;
+        color: #112240;
+        margin-bottom: 8px;
+        text-decoration: none;
+        display: block;
+    }
+
+        .job-title:hover {
+            color: #1a3358;
+        }
+
+    .job-meta {
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+    }
+
+    .job-meta-item {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        font-size: 12.5px;
+        color: #7a6a58;
+    }
+
+        .job-meta-item i {
+            color: #b09880;
+            font-size: 12px;
+        }
+
+    .job-card-right {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 10px;
+        flex-shrink: 0;
+    }
+
+    .job-deadline {
+        font-size: 12px;
+        color: #a09080;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+    }
+
+        .job-deadline i {
+            color: #b09880;
+        }
+
+    .btn-apply {
+        background: #112240;
+        color: #fff;
+        font-size: 13px;
+        font-weight: 600;
+        padding: 9px 20px;
+        border-radius: 7px;
+        text-decoration: none;
+        transition: background 0.15s;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        white-space: nowrap;
+    }
+
+        .btn-apply:hover {
+            background: #1a3358;
+            color: #fff;
+        }
+
+    .job-tag {
+        display: inline-block;
+        font-size: 11.5px;
+        font-weight: 600;
+        padding: 3px 10px;
+        border-radius: 20px;
+        background: #f5ede0;
+        color: #8a6a40;
+    }
+
+    .empty-jobs {
+        text-align: center;
+        padding: 60px 20px;
+        color: #a09080;
+    }
+
+        .empty-jobs i {
+            font-size: 44px;
+            margin-bottom: 14px;
+            display: block;
+            color: #d4b896;
+        }
+
+    /* ── TESTIMONIALS ── */
+    .testimonials-section {
+        padding: 80px 0;
+        background: #fff;
+    }
+
+    .testimonial-card {
+        background: #fdf8f2;
+        border: 1px solid #e8d9c4;
+        border-radius: 12px;
+        padding: 28px;
+        height: 100%;
+    }
+
+    .testimonial-quote {
+        font-size: 24px;
+        color: #d4b896;
+        margin-bottom: 14px;
+    }
+
+    .testimonial-text {
+        font-size: 14px;
+        color: #5a6e82;
+        line-height: 1.75;
+        margin-bottom: 20px;
+    }
+
+    .testimonial-author {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .testimonial-avatar {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        background: #112240;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #e8d9c4;
+        font-size: 16px;
+        font-weight: 700;
+        flex-shrink: 0;
+    }
+
+    .testimonial-name {
+        font-size: 14px;
+        font-weight: 700;
+        color: #112240;
+        margin-bottom: 2px;
+    }
+
+    .testimonial-role {
+        font-size: 12.5px;
+        color: #a09080;
+    }
+
+    /* ── CTA SECTION ── */
+    .cta-section {
+        padding: 70px 0;
+        background: linear-gradient(135deg, #112240 0%, #1a3358 100%);
+    }
+
+    .cta-title {
+        font-size: 32px;
+        font-weight: 800;
+        color: #fff;
+        margin-bottom: 14px;
+    }
+
+    .cta-text {
+        font-size: 15px;
+        color: #94a3b8;
+        margin-bottom: 32px;
+    }
+
+    .btn-cta {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: #e8d9c4;
+        color: #112240;
+        font-size: 14px;
+        font-weight: 700;
+        padding: 13px 28px;
+        border-radius: 8px;
+        text-decoration: none;
+        transition: all 0.15s;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+        .btn-cta:hover {
+            background: #d4b896;
+            color: #112240;
+        }
+
+    @@media (max-width: 768px) {
+        .hero-title {
+            font-size: 32px;
+        }
+
+        .section-title {
+            font-size: 24px;
+        }
+
+        .job-card {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .job-card-right {
+            align-items: flex-start;
+            flex-direction: row;
+        }
+
+        .search-box {
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+        .search-divider {
+            display: none;
+        }
+    }
+</style>
+
+<!-- HERO -->
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-7">
+                <div class="hero-badge">
+                    <i class="bi bi-patch-check-fill"></i> Nepal's Trusted Job Platform
+                </div>
+                <h1 class="hero-title">
+                    Find The Perfect Job<br>That You <span>Deserved</span>
+                </h1>
+                <p class="hero-subtitle">
+                    Connecting talented professionals with top employers across Nepal. Browse hundreds of opportunities and take the next step in your career.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#jobs" class="btn-hero-primary">
+                        <i class="bi bi-search me-1"></i> Search Jobs
+                    </a>
+                    <a href="#" class="btn-hero-outline">
+                        Post a Job <i class="bi bi-arrow-right ms-1"></i>
+                    </a>
+                </div>
+                <div class="hero-stats">
+                    <div class="hero-stat">
+                        <div class="hero-stat-number">500+</div>
+                        <div class="hero-stat-label">Active Jobs</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="hero-stat-number">200+</div>
+                        <div class="hero-stat-label">Companies</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="hero-stat-number">10K+</div>
+                        <div class="hero-stat-label">Job Seekers</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SEARCH -->
+<section class="search-section">
+    <div class="container">
+        <div class="search-box">
+            <i class="bi bi-search" style="color:#b09880;font-size:15px;padding:0 4px"></i>
+            <input type="text" placeholder="Job title, keyword..." />
+            <div class="search-divider"></div>
+            <select>
+                <option>All Categories</option>
+                <option>Technology</option>
+                <option>Marketing</option>
+                <option>Finance</option>
+                <option>Education</option>
+                <option>Healthcare</option>
+            </select>
+            <div class="search-divider"></div>
+            <select>
+                <option>All Locations</option>
+                <option>Kathmandu</option>
+                <option>Pokhara</option>
+                <option>Lalitpur</option>
+                <option>Bhaktapur</option>
+            </select>
+            <button class="btn-search">
+                <i class="bi bi-search"></i> Search
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="categories-section">
+    <div class="container">
+        <div class="text-center">
+            <span class="section-tag">Browse By Field</span>
+            <h2 class="section-title">Explore By Category</h2>
+            <p class="section-subtitle">Find opportunities in your field of expertise from hundreds of categories.</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-lg-3 col-sm-6">
+                <a class="cat-card" href="#">
+                    <div class="cat-icon"><i class="fas fa-laptop-code"></i></div>
+                    <div class="cat-name">Technology</div>
+                    <div class="cat-count">120+ Vacancies</div>
+                </a>
+            </div>
+            <div class="col-lg-3 col-sm-6">
+                <a class="cat-card" href="#">
+                    <div class="cat-icon"><i class="fas fa-bullhorn"></i></div>
+                    <div class="cat-name">Marketing</div>
+                    <div class="cat-count">85+ Vacancies</div>
+                </a>
+            </div>
+            <div class="col-lg-3 col-sm-6">
+                <a class="cat-card" href="#">
+                    <div class="cat-icon"><i class="fas fa-user-tie"></i></div>
+                    <div class="cat-name">Human Resource</div>
+                    <div class="cat-count">60+ Vacancies</div>
+                </a>
+            </div>
+            <div class="col-lg-3 col-sm-6">
+                <a class="cat-card" href="#">
+                    <div class="cat-icon"><i class="fas fa-chart-line"></i></div>
+                    <div class="cat-name">Finance</div>
+                    <div class="cat-count">74+ Vacancies</div>
+                </a>
+            </div>
+            <div class="col-lg-3 col-sm-6">
+                <a class="cat-card" href="#">
+                    <div class="cat-icon"><i class="fas fa-book-reader"></i></div>
+                    <div class="cat-name">Education</div>
+                    <div class="cat-count">50+ Vacancies</div>
+                </a>
+            </div>
+            <div class="col-lg-3 col-sm-6">
+                <a class="cat-card" href="#">
+                    <div class="cat-icon"><i class="fas fa-headset"></i></div>
+                    <div class="cat-name">Customer Service</div>
+                    <div class="cat-count">90+ Vacancies</div>
+                </a>
+            </div>
+            <div class="col-lg-3 col-sm-6">
+                <a class="cat-card" href="#">
+                    <div class="cat-icon"><i class="fas fa-drafting-compass"></i></div>
+                    <div class="cat-name">Design & Creative</div>
+                    <div class="cat-count">45+ Vacancies</div>
+                </a>
+            </div>
+            <div class="col-lg-3 col-sm-6">
+                <a class="cat-card" href="#">
+                    <div class="cat-icon"><i class="fas fa-tasks"></i></div>
+                    <div class="cat-name">Project Management</div>
+                    <div class="cat-count">38+ Vacancies</div>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-section">
+    <div class="container">
+        <div class="row g-5 align-items-center">
+            <div class="col-lg-6">
+                <div class="about-img-grid">
+                    <img src="~/jobportalcontent/img/about-1.jpg" alt="About 1" onerror="this.style.background='#f5ede0';this.src=''">
+                    <img src="~/jobportalcontent/img/about-2.jpg" alt="About 2" onerror="this.style.background='#e8d9c4';this.src=''">
+                    <img src="~/jobportalcontent/img/about-3.jpg" alt="About 3" onerror="this.style.background='#e8d9c4';this.src=''">
+                    <img src="~/jobportalcontent/img/about-4.jpg" alt="About 4" onerror="this.style.background='#f5ede0';this.src=''">
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <span class="section-tag">About Us</span>
+                <h2 class="about-title">We Help You Find The Best Job & Right Talent</h2>
+                <p class="about-text">
+                    JobPortal Nepal is dedicated to bridging the gap between talented job seekers and top employers across Nepal. Our platform makes it easy to discover opportunities that match your skills and aspirations.
+                </p>
+                <div class="about-check">
+                    <i class="bi bi-check-circle-fill"></i>
+                    Thousands of verified job listings updated daily
+                </div>
+                <div class="about-check">
+                    <i class="bi bi-check-circle-fill"></i>
+                    Connect directly with top employers in Nepal
+                </div>
+                <div class="about-check">
+                    <i class="bi bi-check-circle-fill"></i>
+                    Free job alerts and career resources for seekers
+                </div>
+                <a href="#" class="btn-about">
+                    Read More <i class="bi bi-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- JOB LISTINGS -->
+<section class="jobs-section" id="jobs">
+    <div class="container">
+        <div class="text-center">
+            <span class="section-tag">Opportunities</span>
+            <h2 class="section-title">Latest Job Listings</h2>
+            <p class="section-subtitle">Explore the most recent openings from top companies across Nepal.</p>
+        </div>
+
+        @if (Model.JobDescriptionList != null && Model.JobDescriptionList.Count > 0)
+        {
+            @foreach (var item in Model.JobDescriptionList)
+            {
+                <div class="job-card">
+                    <div class="job-card-left">
+                        <div class="job-logo-placeholder">
+                            <i class="bi bi-building"></i>
+                        </div>
+                        <div class="job-info">
+                            <div class="job-vendor">@item.VendorName</div>
+                            <a class="job-title" asp-controller="Home" asp-action="JobDetails" asp-route-id="@item.JobDescriptionId">
+                                @item.Position
+                            </a>
+                            <div class="job-meta">
+                                <span class="job-meta-item">
+                                    <i class="bi bi-geo-alt"></i> Nepal
+                                </span>
+                                <span class="job-meta-item">
+                                    <i class="bi bi-briefcase"></i> @item.Level
+                                </span>
+                                <span class="job-meta-item">
+                                    <i class="bi bi-cash"></i> @item.Salary
+                                </span>
+                                <span class="job-meta-item">
+                                    <i class="bi bi-mortarboard"></i> @item.Education
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="job-card-right">
+                        <span class="job-tag">@item.CategoryName</span>
+                        <div class="job-deadline">
+                            <i class="bi bi-calendar3"></i>
+                            Deadline: @item.EndDate?.ToShortDateString()
+                        </div>
+                        <a class="btn-apply" asp-controller="Home" asp-action="JobDetails" asp-route-id="@item.JobDescriptionId">
+                            Apply Now
+                        </a>
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="empty-jobs">
+                <i class="bi bi-briefcase"></i>
+                <p style="font-size:15px;font-weight:600;color:#112240">No job listings available right now.</p>
+                <p style="font-size:13.5px">Check back soon for new opportunities.</p>
+            </div>
+        }
+    </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials-section">
+    <div class="container">
+        <div class="text-center">
+            <span class="section-tag">Testimonials</span>
+            <h2 class="section-title">What Our Users Say</h2>
+            <p class="section-subtitle">Hear from job seekers and employers who found success through JobPortal Nepal.</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-lg-3 col-md-6">
+                <div class="testimonial-card">
+                    <div class="testimonial-quote"><i class="fas fa-quote-left"></i></div>
+                    <p class="testimonial-text">Found my dream job within two weeks of registering. The platform is incredibly easy to use and the listings are always up to date.</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">R</div>
+                        <div>
+                            <div class="testimonial-name">Ram Sharma</div>
+                            <div class="testimonial-role">Software Engineer</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="testimonial-card">
+                    <div class="testimonial-quote"><i class="fas fa-quote-left"></i></div>
+                    <p class="testimonial-text">As an employer, we hired three great candidates through this portal. The quality of applicants has been consistently impressive.</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">S</div>
+                        <div>
+                            <div class="testimonial-name">Sita Thapa</div>
+                            <div class="testimonial-role">HR Manager</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="testimonial-card">
+                    <div class="testimonial-quote"><i class="fas fa-quote-left"></i></div>
+                    <p class="testimonial-text">The job alerts feature is fantastic. I got notified instantly when a matching position was posted and applied right away.</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">B</div>
+                        <div>
+                            <div class="testimonial-name">Binod Karki</div>
+                            <div class="testimonial-role">Marketing Lead</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="testimonial-card">
+                    <div class="testimonial-quote"><i class="fas fa-quote-left"></i></div>
+                    <p class="testimonial-text">Switched careers completely with the help of this platform. The variety of listings made it easy to explore new fields.</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">P</div>
+                        <div>
+                            <div class="testimonial-name">Priya Rai</div>
+                            <div class="testimonial-role">UI/UX Designer</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+    <div class="container text-center">
+        <h2 class="cta-title">Ready to Start Your Career Journey?</h2>
+        <p class="cta-text">Join thousands of professionals who found their perfect job through JobPortal Nepal.</p>
+        <a asp-area="Identity" asp-page="/Account/Register" class="btn-cta">
+            Get Started Free <i class="bi bi-arrow-right"></i>
+        </a>
+    </div>
+</section>

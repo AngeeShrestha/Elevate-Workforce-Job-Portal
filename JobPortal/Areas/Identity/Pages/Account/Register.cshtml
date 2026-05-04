@@ -1,0 +1,531 @@
+﻿@page
+@model RegisterModel
+@{
+    ViewData["Title"] = "Register";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Register - Elevate Workforce Nepal</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            background: #0d1b2a;
+        }
+
+        /* ── LEFT PANEL ── */
+        .login-left {
+            flex: 1;
+            background: linear-gradient(160deg, #0d1b2a 0%, #1a3358 50%, #2a5298 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 48px;
+            position: relative;
+            overflow: hidden;
+            min-height: 100vh;
+        }
+
+            .login-left::before {
+                content: '';
+                position: absolute;
+                top: -100px;
+                right: -100px;
+                width: 420px;
+                height: 420px;
+                border-radius: 50%;
+                background: rgba(212,184,150,0.07);
+                pointer-events: none;
+            }
+
+            .login-left::after {
+                content: '';
+                position: absolute;
+                bottom: -80px;
+                left: -80px;
+                width: 300px;
+                height: 300px;
+                border-radius: 50%;
+                background: rgba(212,184,150,0.05);
+                pointer-events: none;
+            }
+
+        .left-brand {
+            font-size: 24px;
+            font-weight: 800;
+            color: #ffffff;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+            .left-brand .brand-icon {
+                width: 38px;
+                height: 38px;
+                background: #e8d9c4;
+                border-radius: 9px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: #112240;
+                font-size: 16px;
+                font-weight: 800;
+            }
+
+            .left-brand span {
+                color: #e8d9c4;
+            }
+
+        .left-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .left-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            background: rgba(212,184,150,0.15);
+            border: 1px solid rgba(212,184,150,0.25);
+            color: #e8d9c4;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 5px 13px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+        }
+
+        .left-title {
+            font-size: 38px;
+            font-weight: 800;
+            color: #ffffff;
+            line-height: 1.2;
+            margin-bottom: 16px;
+        }
+
+            .left-title span {
+                color: #e8d9c4;
+            }
+
+        .left-desc {
+            font-size: 14.5px;
+            color: #64748b;
+            line-height: 1.75;
+            margin-bottom: 36px;
+            max-width: 380px;
+        }
+
+        .left-perks {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .left-perk {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 13.5px;
+            color: #94a3b8;
+        }
+
+            .left-perk i {
+                color: #e8d9c4;
+                font-size: 15px;
+                flex-shrink: 0;
+            }
+
+        .left-footer {
+            font-size: 12.5px;
+            color: #334155;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ── RIGHT PANEL ── */
+        .login-right {
+            width: 500px;
+            flex-shrink: 0;
+            background: #fdf8f2;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 56px 48px;
+            min-height: 100vh;
+            overflow-y: auto;
+        }
+
+        .login-header {
+            margin-bottom: 32px;
+        }
+
+            .login-header h2 {
+                font-size: 26px;
+                font-weight: 800;
+                color: #112240;
+                margin-bottom: 8px;
+            }
+
+            .login-header p {
+                font-size: 13.5px;
+                color: #7a6a58;
+            }
+
+                .login-header p a {
+                    color: #112240;
+                    font-weight: 600;
+                    text-decoration: none;
+                }
+
+                    .login-header p a:hover {
+                        text-decoration: underline;
+                    }
+
+        /* Form */
+        .form-label-custom {
+            font-size: 12.5px;
+            font-weight: 600;
+            color: #112240;
+            margin-bottom: 6px;
+            display: block;
+            letter-spacing: 0.2px;
+        }
+
+        .form-input {
+            width: 100%;
+            border: 1.5px solid #e8d9c4;
+            border-radius: 8px;
+            padding: 11px 40px 11px 14px;
+            font-size: 13.5px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: #112240;
+            background: #fff;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+            .form-input:focus {
+                border-color: #112240;
+                box-shadow: 0 0 0 3px rgba(17,34,64,0.07);
+            }
+
+            .form-input::placeholder {
+                color: #b0a090;
+            }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-icon {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #b0a090;
+            font-size: 15px;
+        }
+
+        .toggle-icon {
+            cursor: pointer;
+        }
+
+        .form-field {
+            margin-bottom: 18px;
+        }
+
+        .validation-msg {
+            font-size: 12px;
+            color: #c0392b;
+            margin-top: 5px;
+            display: block;
+        }
+
+        .alert-danger-custom {
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            border-radius: 8px;
+            padding: 12px 14px;
+            font-size: 13px;
+            color: #c0392b;
+            margin-bottom: 20px;
+        }
+
+        /* Password strength */
+        .password-hint {
+            font-size: 11.5px;
+            color: #a09080;
+            margin-top: 5px;
+        }
+
+        .btn-register-submit {
+            width: 100%;
+            background: #112240;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            padding: 13px;
+            font-size: 14px;
+            font-weight: 700;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            cursor: pointer;
+            transition: background 0.15s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 20px;
+            margin-top: 8px;
+        }
+
+            .btn-register-submit:hover {
+                background: #1a3358;
+            }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .divider-line {
+            flex: 1;
+            height: 1px;
+            background: #e8d9c4;
+        }
+
+        .divider-text {
+            font-size: 12px;
+            color: #b0a090;
+            font-weight: 500;
+        }
+
+        .login-section {
+            text-align: center;
+            padding: 18px;
+            background: #fff;
+            border: 1px solid #e8d9c4;
+            border-radius: 10px;
+        }
+
+            .login-section p {
+                font-size: 13.5px;
+                color: #7a6a58;
+                margin: 0;
+            }
+
+            .login-section a {
+                color: #112240;
+                font-weight: 700;
+                text-decoration: none;
+            }
+
+                .login-section a:hover {
+                    text-decoration: underline;
+                }
+
+        .terms-note {
+            font-size: 12px;
+            color: #b0a090;
+            text-align: center;
+            margin-top: 16px;
+            line-height: 1.6;
+        }
+
+            .terms-note a {
+                color: #8a6a40;
+                text-decoration: none;
+                font-weight: 500;
+            }
+
+                .terms-note a:hover {
+                    text-decoration: underline;
+                }
+
+        @@media (max-width: 768px) {
+            body {
+                flex-direction: column;
+            }
+
+            .login-left {
+                min-height: 200px;
+                padding: 28px 24px;
+            }
+
+            .left-title {
+                font-size: 24px;
+            }
+
+            .left-desc, .left-perks {
+                display: none;
+            }
+
+            .login-right {
+                width: 100%;
+                padding: 32px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- LEFT PANEL -->
+    <div class="login-left">
+        <a class="left-brand" asp-controller="Home" asp-action="Index">
+            <div class="brand-icon">E</div>
+            Elevate<span>Workforce</span>
+        </a>
+
+        <div class="left-content">
+            <div class="left-tag">
+                <i class="bi bi-stars"></i> Join Nepal's Top Job Platform
+            </div>
+            <h1 class="left-title">
+                Start Your Career<br>Journey <span>Today</span>
+            </h1>
+            <p class="left-desc">
+                Create a free account and unlock access to hundreds of job opportunities across Nepal. It only takes a minute.
+            </p>
+            <div class="left-perks">
+                <div class="left-perk">
+                    <i class="bi bi-check-circle-fill"></i>
+                    Access hundreds of verified job listings
+                </div>
+                <div class="left-perk">
+                    <i class="bi bi-check-circle-fill"></i>
+                    Get instant job alerts matching your profile
+                </div>
+                <div class="left-perk">
+                    <i class="bi bi-check-circle-fill"></i>
+                    Apply to jobs with a single click
+                </div>
+                <div class="left-perk">
+                    <i class="bi bi-check-circle-fill"></i>
+                    Free to use — always
+                </div>
+            </div>
+        </div>
+
+        <div class="left-footer">
+            &copy; 2026 Elevate Workforce Nepal. All rights reserved.
+        </div>
+    </div>
+
+    <!-- RIGHT PANEL -->
+    <div class="login-right">
+        <div class="login-header">
+            <h2>Create your account ✨</h2>
+            <p>Already have an account? <a asp-page="./Login">Sign in here</a></p>
+        </div>
+
+        <form id="registerForm" asp-route-returnUrl="@Model.ReturnUrl" method="post">
+            <div asp-validation-summary="ModelOnly" class="alert-danger-custom" role="alert"></div>
+
+            <div class="form-field">
+                <label class="form-label-custom">Email Address</label>
+                <div class="input-wrapper">
+                    <input asp-for="Input.Email"
+                           class="form-input"
+                           autocomplete="username"
+                           aria-required="true"
+                           placeholder="name@example.com" />
+                    <i class="bi bi-envelope input-icon"></i>
+                </div>
+                <span asp-validation-for="Input.Email" class="validation-msg"></span>
+            </div>
+
+            <div class="form-field">
+                <label class="form-label-custom">Password</label>
+                <div class="input-wrapper">
+                    <input asp-for="Input.Password"
+                           class="form-input"
+                           autocomplete="new-password"
+                           aria-required="true"
+                           placeholder="Create a strong password"
+                           id="passwordInput" />
+                    <i class="bi bi-eye input-icon toggle-icon" id="togglePassword" onclick="togglePass('passwordInput','togglePassword')"></i>
+                </div>
+                <span asp-validation-for="Input.Password" class="validation-msg"></span>
+                <div class="password-hint">Min. 6 characters with uppercase, number and special character.</div>
+            </div>
+
+            <div class="form-field">
+                <label class="form-label-custom">Confirm Password</label>
+                <div class="input-wrapper">
+                    <input asp-for="Input.ConfirmPassword"
+                           class="form-input"
+                           autocomplete="new-password"
+                           aria-required="true"
+                           placeholder="Re-enter your password"
+                           id="confirmPasswordInput" />
+                    <i class="bi bi-eye input-icon toggle-icon" id="toggleConfirm" onclick="togglePass('confirmPasswordInput','toggleConfirm')"></i>
+                </div>
+                <span asp-validation-for="Input.ConfirmPassword" class="validation-msg"></span>
+            </div>
+
+            <button id="registerSubmit" type="submit" class="btn-register-submit">
+                <i class="bi bi-person-plus"></i> Create Account
+            </button>
+
+            <div class="divider">
+                <div class="divider-line"></div>
+                <span class="divider-text">OR</span>
+                <div class="divider-line"></div>
+            </div>
+
+            <div class="login-section">
+                <p>Already have an account? <a asp-page="./Login">Sign in instead</a></p>
+            </div>
+
+            <p class="terms-note">
+                By creating an account you agree to our
+                <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>.
+            </p>
+        </form>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    @section Scripts {
+        <partial name="_ValidationScriptsPartial" />
+    }
+
+    <script>
+        function togglePass(inputId, iconId) {
+            const input = document.getElementById(inputId);
+            const icon = document.getElementById(iconId);
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.classList.replace('bi-eye', 'bi-eye-slash');
+            } else {
+                input.type = 'password';
+                icon.classList.replace('bi-eye-slash', 'bi-eye');
+            }
+        }
+    </script>
+</body>
+</html>

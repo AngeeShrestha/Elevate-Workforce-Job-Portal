@@ -1,0 +1,244 @@
+﻿@model JobPortal.Models.CategoryViewModel
+
+@{
+    ViewData["Title"] = "Category";
+    Layout = "~/Views/Shared/_DashboardLayout.cshtml";
+}
+
+<style>
+    .page-topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 22px;
+    }
+
+    .page-topbar-left h2 {
+        font-size: 20px;
+        font-weight: 700;
+        color: #112240;
+        margin: 0;
+    }
+
+    .page-topbar-left .breadcrumb-trail {
+        font-size: 12.5px;
+        color: #a09080;
+        margin-top: 3px;
+    }
+
+        .page-topbar-left .breadcrumb-trail a {
+            color: #a09080;
+            text-decoration: none;
+        }
+
+            .page-topbar-left .breadcrumb-trail a:hover {
+                color: #112240;
+            }
+
+    .btn-navy {
+        background: #112240;
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        padding: 9px 18px;
+        font-size: 13.5px;
+        font-weight: 600;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        text-decoration: none;
+        transition: background 0.15s;
+    }
+
+        .btn-navy:hover {
+            background: #1a3358;
+            color: #fff;
+        }
+
+    .table-card {
+        background: #fff;
+        border: 1px solid #e8d9c4;
+        border-radius: 12px;
+        overflow: hidden;
+    }
+
+    .table-card-header {
+        padding: 16px 22px;
+        border-bottom: 1px solid #f0e6d8;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background: #fdf8f2;
+    }
+
+        .table-card-header span {
+            font-size: 13.5px;
+            font-weight: 600;
+            color: #112240;
+        }
+
+        .table-card-header .record-count {
+            font-size: 12px;
+            color: #a09080;
+            font-weight: 500;
+            background: #f0e6d8;
+            padding: 3px 10px;
+            border-radius: 20px;
+        }
+
+    .category-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13.5px;
+    }
+
+        .category-table thead th {
+            background: #f5ede0;
+            padding: 11px 18px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+            color: #7a6a58;
+            border-bottom: 1px solid #e8d9c4;
+            white-space: nowrap;
+        }
+
+        .category-table tbody tr {
+            transition: background 0.12s;
+        }
+
+            .category-table tbody tr:hover {
+                background: #fdf8f2;
+            }
+
+        .category-table tbody td {
+            padding: 13px 18px;
+            border-bottom: 1px solid #f0e6d8;
+            color: #1a2a3a;
+            vertical-align: middle;
+        }
+
+        .category-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+    .action-links {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .action-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 5px 11px;
+        border-radius: 6px;
+        font-size: 12.5px;
+        font-weight: 500;
+        text-decoration: none;
+        transition: all 0.14s;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .action-btn-edit {
+        background: #e8f0f9;
+        color: #1e3a5f;
+        border: 1px solid #c8d9ee;
+    }
+
+        .action-btn-edit:hover {
+            background: #c8d9ee;
+            color: #112240;
+        }
+
+    .action-btn-delete {
+        background: #fef2f2;
+        color: #c0392b;
+        border: 1px solid #fecaca;
+    }
+
+        .action-btn-delete:hover {
+            background: #fecaca;
+            color: #991b1b;
+        }
+
+    .empty-state {
+        padding: 60px 20px;
+        text-align: center;
+        color: #a09080;
+    }
+
+        .empty-state i {
+            font-size: 40px;
+            margin-bottom: 12px;
+            display: block;
+            color: #d4b896;
+        }
+
+        .empty-state p {
+            font-size: 14px;
+            margin: 0;
+        }
+</style>
+
+<!-- Page Top Bar -->
+<div class="page-topbar">
+    <div class="page-topbar-left">
+        <h2>Category</h2>
+        <div class="breadcrumb-trail">
+            <a href="@Url.Action("Index","Category")">Category</a> &rsaquo; List
+        </div>
+    </div>
+    <a asp-action="Create" class="btn-navy">
+        <i class="bi bi-plus-lg"></i> Add Category
+    </a>
+</div>
+
+<!-- Table Card -->
+<div class="table-card">
+    <div class="table-card-header">
+        <span><i class="bi bi-tag me-2" style="color:#b09880"></i>Category List</span>
+        <span class="record-count">@Model.CategoryList.Count() records</span>
+    </div>
+
+    @if (!Model.CategoryList.Any())
+    {
+        <div class="empty-state">
+            <i class="bi bi-tag"></i>
+            <p>No categories found. <a asp-action="Create" style="color:#112240;font-weight:600">Add one now.</a></p>
+        </div>
+    }
+    else
+    {
+        <table class="category-table">
+            <thead>
+                <tr>
+                    <th>@Html.DisplayNameFor(model => model.CategoryName)</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.CategoryList)
+                {
+                    <tr>
+                        <td style="font-weight:600;color:#112240">@Html.DisplayFor(m => item.CategoryName)</td>
+                        <td>
+                            <div class="action-links">
+                                <a asp-action="Edit" asp-route-id="@item.CategoryId" class="action-btn action-btn-edit">
+                                    <i class="bi bi-pencil"></i> Edit
+                                </a>
+                                <a asp-action="Delete" asp-route-id="@item.CategoryId" class="action-btn action-btn-delete"
+                                   onclick="return confirm('Delete this category?')">
+                                    <i class="bi bi-trash"></i> Delete
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>

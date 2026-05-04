@@ -1,0 +1,306 @@
+﻿@model JobPortal.Models.JobApplicationViewModel
+
+@{
+    ViewData["Title"] = "Applications Received";
+    Layout = "~/Views/Shared/_DashboardLayout.cshtml";
+}
+
+<style>
+    .page-topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 22px;
+    }
+
+    .page-topbar-left h2 {
+        font-size: 20px;
+        font-weight: 700;
+        color: #112240;
+        margin: 0;
+    }
+
+    .page-topbar-left .breadcrumb-trail {
+        font-size: 12.5px;
+        color: #a09080;
+        margin-top: 3px;
+    }
+
+    .table-card {
+        background: #fff;
+        border: 1px solid #e8d9c4;
+        border-radius: 12px;
+        overflow: hidden;
+    }
+
+    .table-card-header {
+        padding: 16px 22px;
+        border-bottom: 1px solid #f0e6d8;
+        background: #fdf8f2;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+        .table-card-header span {
+            font-size: 13.5px;
+            font-weight: 700;
+            color: #112240;
+        }
+
+    .record-count {
+        font-size: 12px;
+        color: #a09080;
+        font-weight: 500;
+        background: #f0e6d8;
+        padding: 3px 10px;
+        border-radius: 20px;
+    }
+
+    .app-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13.5px;
+    }
+
+        .app-table thead th {
+            background: #f5ede0;
+            padding: 11px 16px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            color: #7a6a58;
+            border-bottom: 1px solid #e8d9c4;
+            white-space: nowrap;
+        }
+
+        .app-table tbody tr:hover {
+            background: #fdf8f2;
+        }
+
+        .app-table tbody td {
+            padding: 13px 16px;
+            border-bottom: 1px solid #f0e6d8;
+            color: #1a2a3a;
+            vertical-align: middle;
+        }
+
+        .app-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+    .status-badge {
+        display: inline-block;
+        font-size: 11.5px;
+        font-weight: 600;
+        padding: 4px 10px;
+        border-radius: 20px;
+    }
+
+    .status-pending {
+        background: #fef9c3;
+        color: #854d0e;
+    }
+
+    .status-reviewed {
+        background: #dbeafe;
+        color: #1e40af;
+    }
+
+    .status-shortlisted {
+        background: #dcfce7;
+        color: #166534;
+    }
+
+    .status-rejected {
+        background: #fef2f2;
+        color: #991b1b;
+    }
+
+    .action-links {
+        display: flex;
+        gap: 5px;
+        flex-wrap: wrap;
+    }
+
+    .action-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 4px 10px;
+        border-radius: 6px;
+        font-size: 12px;
+        font-weight: 500;
+        text-decoration: none;
+        transition: all 0.14s;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        white-space: nowrap;
+    }
+
+    .btn-review {
+        background: #dbeafe;
+        color: #1e40af;
+        border: 1px solid #bfdbfe;
+    }
+
+    .btn-shortlist {
+        background: #dcfce7;
+        color: #166534;
+        border: 1px solid #bbf7d0;
+    }
+
+    .btn-reject {
+        background: #fef2f2;
+        color: #991b1b;
+        border: 1px solid #fecaca;
+    }
+
+    .btn-resume {
+        background: #f5ede0;
+        color: #8a6a40;
+        border: 1px solid #e8d9c4;
+    }
+
+    .btn-review:hover {
+        background: #bfdbfe;
+        color: #1e3a8a;
+    }
+
+    .btn-shortlist:hover {
+        background: #bbf7d0;
+        color: #14532d;
+    }
+
+    .btn-reject:hover {
+        background: #fecaca;
+        color: #7f1d1d;
+    }
+
+    .btn-resume:hover {
+        background: #e8d9c4;
+        color: #112240;
+    }
+
+    .empty-state {
+        padding: 60px 20px;
+        text-align: center;
+        color: #a09080;
+    }
+
+        .empty-state i {
+            font-size: 42px;
+            color: #d4b896;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+    .alert-success {
+        background: #dcfce7;
+        border: 1px solid #bbf7d0;
+        border-radius: 8px;
+        padding: 12px 16px;
+        font-size: 13px;
+        color: #166534;
+        margin-bottom: 18px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+</style>
+
+<div class="page-topbar">
+    <div class="page-topbar-left">
+        <h2>Applications Received</h2>
+        <div class="breadcrumb-trail">Dashboard &rsaquo; Applications</div>
+    </div>
+</div>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert-success">
+        <i class="bi bi-check-circle"></i> @TempData["Success"]
+    </div>
+}
+
+<div class="table-card">
+    <div class="table-card-header">
+        <span><i class="bi bi-inbox me-2" style="color:#b09880"></i>All Applications</span>
+        <span class="record-count">@Model.JobApplicationList.Count() received</span>
+    </div>
+
+    @if (!Model.JobApplicationList.Any())
+    {
+        <div class="empty-state">
+            <i class="bi bi-inbox"></i>
+            <p style="font-size:15px;font-weight:600;color:#112240">No applications yet</p>
+            <p style="font-size:13.5px">Applications submitted for your job listings will appear here.</p>
+        </div>
+    }
+    else
+    {
+        <table class="app-table">
+            <thead>
+                <tr>
+                    <th>Job Position</th>
+                    <th>Applicant Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Applied Date</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.JobApplicationList)
+                {
+                    <tr>
+                        <td style="font-weight:600;color:#112240">@item.Position</td>
+                        <td>@item.ApplicantName</td>
+                        <td>@item.ApplicantEmail</td>
+                        <td>@item.ApplicantPhone</td>
+                        <td>@item.AppliedDate.ToShortDateString()</td>
+                        <td>
+                            @{
+                                var badgeClass = item.Status switch
+                                {
+                                    "Reviewed" => "status-reviewed",
+                                    "Shortlisted" => "status-shortlisted",
+                                    "Rejected" => "status-rejected",
+                                    _ => "status-pending"
+                                };
+                            }
+                            <span class="status-badge @badgeClass">@item.Status</span>
+                        </td>
+                        <td>
+                            <div class="action-links">
+                                @if (!string.IsNullOrEmpty(item.ResumeFileName))
+                                {
+                                    <a class="action-btn btn-resume"
+                                       href="/resumes/@item.ResumeFileName" target="_blank">
+                                        <i class="bi bi-file-earmark-text"></i> CV
+                                    </a>
+                                }
+                                <a class="action-btn btn-review"
+                                   asp-action="UpdateStatus" asp-controller="JobApplication"
+                                   asp-route-id="@item.JobApplicationId" asp-route-status="Reviewed">
+                                    <i class="bi bi-eye"></i> Review
+                                </a>
+                                <a class="action-btn btn-shortlist"
+                                   asp-action="UpdateStatus" asp-controller="JobApplication"
+                                   asp-route-id="@item.JobApplicationId" asp-route-status="Shortlisted">
+                                    <i class="bi bi-check2"></i> Shortlist
+                                </a>
+                                <a class="action-btn btn-reject"
+                                   asp-action="UpdateStatus" asp-controller="JobApplication"
+                                   asp-route-id="@item.JobApplicationId" asp-route-status="Rejected">
+                                    <i class="bi bi-x"></i> Reject
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>
