@@ -1,7 +1,8 @@
-using JobPortal.Data;
+﻿using JobPortal.Data;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Identity;
 using JobPortal.EntityModel;
+using Microsoft.OpenApi.Models;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -16,25 +17,26 @@ builder.Services.AddDefaultIdentity<ApplicationIdentityUser>(options =>
 
 builder.Services.AddControllersWithViews();
 
+// ADD THESE 2 LINES ↓
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen();
+
 var app = builder.Build();
 
-// ?? SEED ROLES AND DEFAULT ADMIN ?????????????????????????????????????????????
+// Seed roles and admin (your existing code)
 using (var scope = app.Services.CreateScope())
 {
     var roleManager = scope.ServiceProvider.GetRequiredService<RoleManager<IdentityRole>>();
     var userManager = scope.ServiceProvider.GetRequiredService<UserManager<ApplicationIdentityUser>>();
 
-    // Create all roles
     foreach (var role in new[] { "Admin", "SuperAdmin", "Company", "Candidate" })
     {
         if (!await roleManager.RoleExistsAsync(role))
             await roleManager.CreateAsync(new IdentityRole(role));
     }
 
-    // Create default admin user if not exists
     var adminEmail = "admin@elevate.com";
     var adminUser = await userManager.FindByEmailAsync(adminEmail);
-
     if (adminUser == null)
     {
         var newAdmin = new ApplicationIdentityUser
@@ -43,25 +45,27 @@ using (var scope = app.Services.CreateScope())
             Email = adminEmail,
             OrgId = null
         };
-
         var result = await userManager.CreateAsync(newAdmin, "Admin@123");
         if (result.Succeeded)
             await userManager.AddToRoleAsync(newAdmin, "Admin");
     }
 }
-// ?????????????????????????????????????????????????????????????????????????????
 
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Home/Error");
 }
 
+// ADD THESE 2 LINES ↓
+app.UseSwagger();
+app.UseSwaggerUI();
+
 app.UseStaticFiles();
 app.UseRouting();
 app.UseAuthentication();
 app.UseAuthorization();
-
 app.MapStaticAssets();
+
 app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}")

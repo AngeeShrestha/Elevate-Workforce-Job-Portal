@@ -150,36 +150,35 @@ namespace JobPortal.Controllers
         public IActionResult Edit(JobDescriptionViewModel model)
         {
             var currentVendorId = GetCurrentUserVendorId();
-            var existing = _applicationDbContext.JobDescription
-                .Where(x => x.JobDescriptionId == model.JobDescriptionId).FirstOrDefault();
 
-            if (existing == null) return NotFound();
+            var existing = _applicationDbContext.JobDescription
+                .Where(x => x.JobDescriptionId == model.JobDescriptionId)
+                .FirstOrDefault();
+
+            if (existing == null)
+                return NotFound();
 
             // Block if this job doesn't belong to the logged-in company
             if (currentVendorId.HasValue && existing.VendorOrgId != currentVendorId.Value)
                 return Forbid();
 
-            JobDescription entity = new JobDescription();
-            entity.JobDescriptionId = model.JobDescriptionId;
-            entity.VendorOrgId = existing.VendorOrgId; // keep original vendor
-            entity.CategoryId = model.CategoryId;
-            entity.SubCategory = model.SubCategory;
-            entity.Position = model.Position;
-            entity.StartDate = model.StartDate;
-            entity.EndDate = model.EndDate;
-            entity.Education = model.Education;
-            entity.Level = model.Level;
-            entity.NoOfVacancy = model.NoOfVacancy;
-            entity.Description = model.Description;
-            entity.Experience = model.Experience;
-            entity.Salary = model.Salary;
-            entity.UpdatedBy = 1;
-            entity.UpdatedDate = DateTime.Now;
+            existing.CategoryId = model.CategoryId;
+            existing.SubCategory = model.SubCategory;
+            existing.Position = model.Position;
+            existing.StartDate = model.StartDate;
+            existing.EndDate = model.EndDate;
+            existing.Education = model.Education;
+            existing.Level = model.Level;
+            existing.NoOfVacancy = model.NoOfVacancy;
+            existing.Description = model.Description;
+            existing.Experience = model.Experience;
+            existing.Salary = model.Salary;
 
-            _applicationDbContext.Entry(entity).State = EntityState.Modified;
-            _applicationDbContext.Entry(entity).Property(x => x.CreatedBy).IsModified = false;
-            _applicationDbContext.Entry(entity).Property(x => x.CreatedDate).IsModified = false;
+            existing.UpdatedBy = 1;
+            existing.UpdatedDate = DateTime.Now;
+
             _applicationDbContext.SaveChanges();
+
             return RedirectToAction("Index");
         }
 
